@@ -932,6 +932,15 @@ def get_accelerator_view_from_cpu_tensor(cpu_tensor: torch.Tensor) -> torch.Tens
 
 HAS_CUSTOM_CLASS = is_torch_equal_or_newer("2.14.0.dev")
 
+
+def supports_xpu_graph() -> bool:
+    """Whether the XPU platform exposes a graph capture/replay API.
+
+    XPU graph support is only available with PyTorch >= 2.11.0.dev.
+    """
+    return is_torch_equal_or_newer("2.11.0.dev")
+
+
 # Set VLLM_USE_LAYERNAME=0 to pass layer names as plain str.
 _USE_LAYERNAME = envs.VLLM_USE_LAYERNAME
 
